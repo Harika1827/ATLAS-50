@@ -1,0 +1,1602 @@
+[
+  {
+    "client_code": "CL-001",
+    "name": "Meridian Endowment #01",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 850000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [
+      "EQ_IDX"
+    ],
+    "permitted_assets": [
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "GOV_BOND": 0.34,
+      "CORP_BOND": 0.25,
+      "GOLD": 0.11,
+      "CASH_EQ": 0.24,
+      "BROAD_ETF": 0.06
+    }
+  },
+  {
+    "client_code": "CL-002",
+    "name": "Vanguardia Family Office #02",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 1500000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "EQ_IDX": 0.12,
+      "GOV_BOND": 0.32,
+      "CORP_BOND": 0.2,
+      "GOLD": 0.1,
+      "CASH_EQ": 0.22,
+      "BROAD_ETF": 0.04
+    }
+  },
+  {
+    "client_code": "CL-003",
+    "name": "Crestview Foundation #03",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 2100000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "EQ_IDX": 0.12,
+      "GOV_BOND": 0.32,
+      "CORP_BOND": 0.2,
+      "GOLD": 0.1,
+      "CASH_EQ": 0.22,
+      "BROAD_ETF": 0.04
+    }
+  },
+  {
+    "client_code": "CL-004",
+    "name": "Northstar Capital Partners #04",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 2100000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [
+      "EQ_IDX"
+    ],
+    "permitted_assets": [
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "GOV_BOND": 0.34,
+      "CORP_BOND": 0.25,
+      "GOLD": 0.11,
+      "CASH_EQ": 0.24,
+      "BROAD_ETF": 0.06
+    }
+  },
+  {
+    "client_code": "CL-005",
+    "name": "Aurelia Wealth Mandate #05",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 2550000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "EQ_IDX": 0.12,
+      "GOV_BOND": 0.32,
+      "CORP_BOND": 0.2,
+      "GOLD": 0.1,
+      "CASH_EQ": 0.22,
+      "BROAD_ETF": 0.04
+    }
+  },
+  {
+    "client_code": "CL-006",
+    "name": "Solstice Treasury Trust #06",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 3250000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "EQ_IDX": 0.12,
+      "GOV_BOND": 0.32,
+      "CORP_BOND": 0.2,
+      "GOLD": 0.1,
+      "CASH_EQ": 0.22,
+      "BROAD_ETF": 0.04
+    }
+  },
+  {
+    "client_code": "CL-007",
+    "name": "Beacon Inst. Fund #07",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 800000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [
+      "EQ_IDX"
+    ],
+    "permitted_assets": [
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "GOV_BOND": 0.34,
+      "CORP_BOND": 0.25,
+      "GOLD": 0.11,
+      "CASH_EQ": 0.24,
+      "BROAD_ETF": 0.06
+    }
+  },
+  {
+    "client_code": "CL-008",
+    "name": "Harbor Endowment #08",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 3300000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "EQ_IDX": 0.12,
+      "GOV_BOND": 0.32,
+      "CORP_BOND": 0.2,
+      "GOLD": 0.1,
+      "CASH_EQ": 0.22,
+      "BROAD_ETF": 0.04
+    }
+  },
+  {
+    "client_code": "CL-009",
+    "name": "Summit Pension Trust #09",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 1200000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "EQ_IDX": 0.12,
+      "GOV_BOND": 0.32,
+      "CORP_BOND": 0.2,
+      "GOLD": 0.1,
+      "CASH_EQ": 0.22,
+      "BROAD_ETF": 0.04
+    }
+  },
+  {
+    "client_code": "CL-010",
+    "name": "Silverline Foundation #10",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 3350000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [
+      "EQ_IDX"
+    ],
+    "permitted_assets": [
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "GOV_BOND": 0.34,
+      "CORP_BOND": 0.25,
+      "GOLD": 0.11,
+      "CASH_EQ": 0.24,
+      "BROAD_ETF": 0.06
+    }
+  },
+  {
+    "client_code": "CL-011",
+    "name": "Pacific Reserve Fund #11",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 2400000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "EQ_IDX": 0.12,
+      "GOV_BOND": 0.32,
+      "CORP_BOND": 0.2,
+      "GOLD": 0.1,
+      "CASH_EQ": 0.22,
+      "BROAD_ETF": 0.04
+    }
+  },
+  {
+    "client_code": "CL-012",
+    "name": "Ironwood Wealth Mandate #12",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 2450000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "EQ_IDX": 0.12,
+      "GOV_BOND": 0.32,
+      "CORP_BOND": 0.2,
+      "GOLD": 0.1,
+      "CASH_EQ": 0.22,
+      "BROAD_ETF": 0.04
+    }
+  },
+  {
+    "client_code": "CL-013",
+    "name": "Keystone Advisory Pool #13",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 2250000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [
+      "EQ_IDX"
+    ],
+    "permitted_assets": [
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "GOV_BOND": 0.34,
+      "CORP_BOND": 0.25,
+      "GOLD": 0.11,
+      "CASH_EQ": 0.24,
+      "BROAD_ETF": 0.06
+    }
+  },
+  {
+    "client_code": "CL-014",
+    "name": "Caldera Inst. Fund #14",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 1800000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "EQ_IDX": 0.12,
+      "GOV_BOND": 0.32,
+      "CORP_BOND": 0.2,
+      "GOLD": 0.1,
+      "CASH_EQ": 0.22,
+      "BROAD_ETF": 0.04
+    }
+  },
+  {
+    "client_code": "CL-015",
+    "name": "Alpenglow Family Office #15",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 3000000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "EQ_IDX": 0.12,
+      "GOV_BOND": 0.32,
+      "CORP_BOND": 0.2,
+      "GOLD": 0.1,
+      "CASH_EQ": 0.22,
+      "BROAD_ETF": 0.04
+    }
+  },
+  {
+    "client_code": "CL-016",
+    "name": "Bluewater Pension Trust #16",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 2300000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [
+      "EQ_IDX"
+    ],
+    "permitted_assets": [
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "GOV_BOND": 0.34,
+      "CORP_BOND": 0.25,
+      "GOLD": 0.11,
+      "CASH_EQ": 0.24,
+      "BROAD_ETF": 0.06
+    }
+  },
+  {
+    "client_code": "CL-017",
+    "name": "Redwood Capital Partners #17",
+    "risk_category": "CONSERVATIVE",
+    "investment_objective": "Capital Preservation & Income",
+    "investment_horizon_months": 24,
+    "initial_capital": 2250000.0,
+    "max_single_asset_exposure": 0.35,
+    "min_liquidity_ratio": 0.2,
+    "max_permitted_drawdown": 0.12,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "MIN_TURNOVER",
+    "tx_cost_bps": 8.0,
+    "rebalancing_threshold": 0.04,
+    "max_transaction_value": 250000.0,
+    "target_weights": {
+      "EQ_IDX": 0.12,
+      "GOV_BOND": 0.32,
+      "CORP_BOND": 0.2,
+      "GOLD": 0.1,
+      "CASH_EQ": 0.22,
+      "BROAD_ETF": 0.04
+    }
+  },
+  {
+    "client_code": "CL-018",
+    "name": "Granite Reserve Fund #18",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 3850000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.26,
+      "GOV_BOND": 0.2,
+      "CORP_BOND": 0.16,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.18
+    }
+  },
+  {
+    "client_code": "CL-019",
+    "name": "Horizon Treasury Trust #19",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 4500000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.26,
+      "GOV_BOND": 0.2,
+      "CORP_BOND": 0.16,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.18
+    }
+  },
+  {
+    "client_code": "CL-020",
+    "name": "Polaris Advisory Pool #20",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 3550000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.26,
+      "GOV_BOND": 0.2,
+      "CORP_BOND": 0.16,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.18
+    }
+  },
+  {
+    "client_code": "CL-021",
+    "name": "Oakridge Endowment #21",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 2250000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [
+      "GOLD"
+    ],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.28,
+      "GOV_BOND": 0.22,
+      "CORP_BOND": 0.18,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.2
+    }
+  },
+  {
+    "client_code": "CL-022",
+    "name": "Sequoia Family Office #22",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 750000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.26,
+      "GOV_BOND": 0.2,
+      "CORP_BOND": 0.16,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.18
+    }
+  },
+  {
+    "client_code": "CL-023",
+    "name": "Catalyst Foundation #23",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 4650000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.26,
+      "GOV_BOND": 0.2,
+      "CORP_BOND": 0.16,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.18
+    }
+  },
+  {
+    "client_code": "CL-024",
+    "name": "Sterling Capital Partners #24",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 1250000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.26,
+      "GOV_BOND": 0.2,
+      "CORP_BOND": 0.16,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.18
+    }
+  },
+  {
+    "client_code": "CL-025",
+    "name": "Evergreen Wealth Mandate #25",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 1450000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.26,
+      "GOV_BOND": 0.2,
+      "CORP_BOND": 0.16,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.18
+    }
+  },
+  {
+    "client_code": "CL-026",
+    "name": "Meridian Treasury Trust #26",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 2550000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [
+      "GOLD"
+    ],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.28,
+      "GOV_BOND": 0.22,
+      "CORP_BOND": 0.18,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.2
+    }
+  },
+  {
+    "client_code": "CL-027",
+    "name": "Vanguardia Inst. Fund #27",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 1350000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.26,
+      "GOV_BOND": 0.2,
+      "CORP_BOND": 0.16,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.18
+    }
+  },
+  {
+    "client_code": "CL-028",
+    "name": "Crestview Endowment #28",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 3600000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.26,
+      "GOV_BOND": 0.2,
+      "CORP_BOND": 0.16,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.18
+    }
+  },
+  {
+    "client_code": "CL-029",
+    "name": "Northstar Pension Trust #29",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 800000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.26,
+      "GOV_BOND": 0.2,
+      "CORP_BOND": 0.16,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.18
+    }
+  },
+  {
+    "client_code": "CL-030",
+    "name": "Aurelia Foundation #30",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 3850000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.26,
+      "GOV_BOND": 0.2,
+      "CORP_BOND": 0.16,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.18
+    }
+  },
+  {
+    "client_code": "CL-031",
+    "name": "Solstice Reserve Fund #31",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 2750000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [
+      "GOLD"
+    ],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.28,
+      "GOV_BOND": 0.22,
+      "CORP_BOND": 0.18,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.2
+    }
+  },
+  {
+    "client_code": "CL-032",
+    "name": "Beacon Wealth Mandate #32",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 2050000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.26,
+      "GOV_BOND": 0.2,
+      "CORP_BOND": 0.16,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.18
+    }
+  },
+  {
+    "client_code": "CL-033",
+    "name": "Harbor Advisory Pool #33",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 3250000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.26,
+      "GOV_BOND": 0.2,
+      "CORP_BOND": 0.16,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.18
+    }
+  },
+  {
+    "client_code": "CL-034",
+    "name": "Summit Inst. Fund #34",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 2350000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.26,
+      "GOV_BOND": 0.2,
+      "CORP_BOND": 0.16,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.18
+    }
+  },
+  {
+    "client_code": "CL-035",
+    "name": "Silverline Family Office #35",
+    "risk_category": "MODERATE",
+    "investment_objective": "Balanced Risk-Adjusted Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 2950000.0,
+    "max_single_asset_exposure": 0.4,
+    "min_liquidity_ratio": 0.1,
+    "max_permitted_drawdown": 0.2,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "LOW_COST",
+    "tx_cost_bps": 10.0,
+    "rebalancing_threshold": 0.05,
+    "max_transaction_value": 400000.0,
+    "target_weights": {
+      "EQ_IDX": 0.26,
+      "GOV_BOND": 0.2,
+      "CORP_BOND": 0.16,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.12,
+      "BROAD_ETF": 0.18
+    }
+  },
+  {
+    "client_code": "CL-036",
+    "name": "Pacific Pension Trust #36",
+    "risk_category": "AGGRESSIVE",
+    "investment_objective": "Long-Term Alpha & Equity Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 5500000.0,
+    "max_single_asset_exposure": 0.5,
+    "min_liquidity_ratio": 0.05,
+    "max_permitted_drawdown": 0.32,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "EXECUTION_PRIORITY",
+    "tx_cost_bps": 12.0,
+    "rebalancing_threshold": 0.06,
+    "max_transaction_value": 750000.0,
+    "target_weights": {
+      "EQ_IDX": 0.4,
+      "GOV_BOND": 0.07,
+      "CORP_BOND": 0.08,
+      "GOLD": 0.07,
+      "CASH_EQ": 0.06,
+      "BROAD_ETF": 0.32
+    }
+  },
+  {
+    "client_code": "CL-037",
+    "name": "Ironwood Capital Partners #37",
+    "risk_category": "AGGRESSIVE",
+    "investment_objective": "Long-Term Alpha & Equity Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 5800000.0,
+    "max_single_asset_exposure": 0.5,
+    "min_liquidity_ratio": 0.05,
+    "max_permitted_drawdown": 0.32,
+    "restricted_assets": [
+      "CORP_BOND"
+    ],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "EXECUTION_PRIORITY",
+    "tx_cost_bps": 12.0,
+    "rebalancing_threshold": 0.06,
+    "max_transaction_value": 750000.0,
+    "target_weights": {
+      "EQ_IDX": 0.44,
+      "GOV_BOND": 0.08,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.06,
+      "BROAD_ETF": 0.34
+    }
+  },
+  {
+    "client_code": "CL-038",
+    "name": "Keystone Reserve Fund #38",
+    "risk_category": "AGGRESSIVE",
+    "investment_objective": "Long-Term Alpha & Equity Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 7500000.0,
+    "max_single_asset_exposure": 0.5,
+    "min_liquidity_ratio": 0.05,
+    "max_permitted_drawdown": 0.32,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "EXECUTION_PRIORITY",
+    "tx_cost_bps": 12.0,
+    "rebalancing_threshold": 0.06,
+    "max_transaction_value": 750000.0,
+    "target_weights": {
+      "EQ_IDX": 0.4,
+      "GOV_BOND": 0.07,
+      "CORP_BOND": 0.08,
+      "GOLD": 0.07,
+      "CASH_EQ": 0.06,
+      "BROAD_ETF": 0.32
+    }
+  },
+  {
+    "client_code": "CL-039",
+    "name": "Caldera Treasury Trust #39",
+    "risk_category": "AGGRESSIVE",
+    "investment_objective": "Long-Term Alpha & Equity Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 1900000.0,
+    "max_single_asset_exposure": 0.5,
+    "min_liquidity_ratio": 0.05,
+    "max_permitted_drawdown": 0.32,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "EXECUTION_PRIORITY",
+    "tx_cost_bps": 12.0,
+    "rebalancing_threshold": 0.06,
+    "max_transaction_value": 750000.0,
+    "target_weights": {
+      "EQ_IDX": 0.4,
+      "GOV_BOND": 0.07,
+      "CORP_BOND": 0.08,
+      "GOLD": 0.07,
+      "CASH_EQ": 0.06,
+      "BROAD_ETF": 0.32
+    }
+  },
+  {
+    "client_code": "CL-040",
+    "name": "Alpenglow Advisory Pool #40",
+    "risk_category": "AGGRESSIVE",
+    "investment_objective": "Long-Term Alpha & Equity Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 5300000.0,
+    "max_single_asset_exposure": 0.5,
+    "min_liquidity_ratio": 0.05,
+    "max_permitted_drawdown": 0.32,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "EXECUTION_PRIORITY",
+    "tx_cost_bps": 12.0,
+    "rebalancing_threshold": 0.06,
+    "max_transaction_value": 750000.0,
+    "target_weights": {
+      "EQ_IDX": 0.4,
+      "GOV_BOND": 0.07,
+      "CORP_BOND": 0.08,
+      "GOLD": 0.07,
+      "CASH_EQ": 0.06,
+      "BROAD_ETF": 0.32
+    }
+  },
+  {
+    "client_code": "CL-041",
+    "name": "Bluewater Endowment #41",
+    "risk_category": "AGGRESSIVE",
+    "investment_objective": "Long-Term Alpha & Equity Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 2100000.0,
+    "max_single_asset_exposure": 0.5,
+    "min_liquidity_ratio": 0.05,
+    "max_permitted_drawdown": 0.32,
+    "restricted_assets": [
+      "CORP_BOND"
+    ],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "EXECUTION_PRIORITY",
+    "tx_cost_bps": 12.0,
+    "rebalancing_threshold": 0.06,
+    "max_transaction_value": 750000.0,
+    "target_weights": {
+      "EQ_IDX": 0.44,
+      "GOV_BOND": 0.08,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.06,
+      "BROAD_ETF": 0.34
+    }
+  },
+  {
+    "client_code": "CL-042",
+    "name": "Redwood Family Office #42",
+    "risk_category": "AGGRESSIVE",
+    "investment_objective": "Long-Term Alpha & Equity Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 7800000.0,
+    "max_single_asset_exposure": 0.5,
+    "min_liquidity_ratio": 0.05,
+    "max_permitted_drawdown": 0.32,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "EXECUTION_PRIORITY",
+    "tx_cost_bps": 12.0,
+    "rebalancing_threshold": 0.06,
+    "max_transaction_value": 750000.0,
+    "target_weights": {
+      "EQ_IDX": 0.4,
+      "GOV_BOND": 0.07,
+      "CORP_BOND": 0.08,
+      "GOLD": 0.07,
+      "CASH_EQ": 0.06,
+      "BROAD_ETF": 0.32
+    }
+  },
+  {
+    "client_code": "CL-043",
+    "name": "Granite Foundation #43",
+    "risk_category": "AGGRESSIVE",
+    "investment_objective": "Long-Term Alpha & Equity Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 4700000.0,
+    "max_single_asset_exposure": 0.5,
+    "min_liquidity_ratio": 0.05,
+    "max_permitted_drawdown": 0.32,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "EXECUTION_PRIORITY",
+    "tx_cost_bps": 12.0,
+    "rebalancing_threshold": 0.06,
+    "max_transaction_value": 750000.0,
+    "target_weights": {
+      "EQ_IDX": 0.4,
+      "GOV_BOND": 0.07,
+      "CORP_BOND": 0.08,
+      "GOLD": 0.07,
+      "CASH_EQ": 0.06,
+      "BROAD_ETF": 0.32
+    }
+  },
+  {
+    "client_code": "CL-044",
+    "name": "Horizon Capital Partners #44",
+    "risk_category": "AGGRESSIVE",
+    "investment_objective": "Long-Term Alpha & Equity Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 4600000.0,
+    "max_single_asset_exposure": 0.5,
+    "min_liquidity_ratio": 0.05,
+    "max_permitted_drawdown": 0.32,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "EXECUTION_PRIORITY",
+    "tx_cost_bps": 12.0,
+    "rebalancing_threshold": 0.06,
+    "max_transaction_value": 750000.0,
+    "target_weights": {
+      "EQ_IDX": 0.4,
+      "GOV_BOND": 0.07,
+      "CORP_BOND": 0.08,
+      "GOLD": 0.07,
+      "CASH_EQ": 0.06,
+      "BROAD_ETF": 0.32
+    }
+  },
+  {
+    "client_code": "CL-045",
+    "name": "Polaris Wealth Mandate #45",
+    "risk_category": "AGGRESSIVE",
+    "investment_objective": "Long-Term Alpha & Equity Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 6800000.0,
+    "max_single_asset_exposure": 0.5,
+    "min_liquidity_ratio": 0.05,
+    "max_permitted_drawdown": 0.32,
+    "restricted_assets": [
+      "CORP_BOND"
+    ],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "EXECUTION_PRIORITY",
+    "tx_cost_bps": 12.0,
+    "rebalancing_threshold": 0.06,
+    "max_transaction_value": 750000.0,
+    "target_weights": {
+      "EQ_IDX": 0.44,
+      "GOV_BOND": 0.08,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.06,
+      "BROAD_ETF": 0.34
+    }
+  },
+  {
+    "client_code": "CL-046",
+    "name": "Oakridge Treasury Trust #46",
+    "risk_category": "AGGRESSIVE",
+    "investment_objective": "Long-Term Alpha & Equity Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 2800000.0,
+    "max_single_asset_exposure": 0.5,
+    "min_liquidity_ratio": 0.05,
+    "max_permitted_drawdown": 0.32,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "EXECUTION_PRIORITY",
+    "tx_cost_bps": 12.0,
+    "rebalancing_threshold": 0.06,
+    "max_transaction_value": 750000.0,
+    "target_weights": {
+      "EQ_IDX": 0.4,
+      "GOV_BOND": 0.07,
+      "CORP_BOND": 0.08,
+      "GOLD": 0.07,
+      "CASH_EQ": 0.06,
+      "BROAD_ETF": 0.32
+    }
+  },
+  {
+    "client_code": "CL-047",
+    "name": "Sequoia Inst. Fund #47",
+    "risk_category": "AGGRESSIVE",
+    "investment_objective": "Long-Term Alpha & Equity Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 4900000.0,
+    "max_single_asset_exposure": 0.5,
+    "min_liquidity_ratio": 0.05,
+    "max_permitted_drawdown": 0.32,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "EXECUTION_PRIORITY",
+    "tx_cost_bps": 12.0,
+    "rebalancing_threshold": 0.06,
+    "max_transaction_value": 750000.0,
+    "target_weights": {
+      "EQ_IDX": 0.4,
+      "GOV_BOND": 0.07,
+      "CORP_BOND": 0.08,
+      "GOLD": 0.07,
+      "CASH_EQ": 0.06,
+      "BROAD_ETF": 0.32
+    }
+  },
+  {
+    "client_code": "CL-048",
+    "name": "Catalyst Endowment #48",
+    "risk_category": "AGGRESSIVE",
+    "investment_objective": "Long-Term Alpha & Equity Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 1300000.0,
+    "max_single_asset_exposure": 0.5,
+    "min_liquidity_ratio": 0.05,
+    "max_permitted_drawdown": 0.32,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "EXECUTION_PRIORITY",
+    "tx_cost_bps": 12.0,
+    "rebalancing_threshold": 0.06,
+    "max_transaction_value": 750000.0,
+    "target_weights": {
+      "EQ_IDX": 0.4,
+      "GOV_BOND": 0.07,
+      "CORP_BOND": 0.08,
+      "GOLD": 0.07,
+      "CASH_EQ": 0.06,
+      "BROAD_ETF": 0.32
+    }
+  },
+  {
+    "client_code": "CL-049",
+    "name": "Sterling Pension Trust #49",
+    "risk_category": "AGGRESSIVE",
+    "investment_objective": "Long-Term Alpha & Equity Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 5700000.0,
+    "max_single_asset_exposure": 0.5,
+    "min_liquidity_ratio": 0.05,
+    "max_permitted_drawdown": 0.32,
+    "restricted_assets": [
+      "CORP_BOND"
+    ],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "EXECUTION_PRIORITY",
+    "tx_cost_bps": 12.0,
+    "rebalancing_threshold": 0.06,
+    "max_transaction_value": 750000.0,
+    "target_weights": {
+      "EQ_IDX": 0.44,
+      "GOV_BOND": 0.08,
+      "GOLD": 0.08,
+      "CASH_EQ": 0.06,
+      "BROAD_ETF": 0.34
+    }
+  },
+  {
+    "client_code": "CL-050",
+    "name": "Evergreen Foundation #50",
+    "risk_category": "AGGRESSIVE",
+    "investment_objective": "Long-Term Alpha & Equity Growth",
+    "investment_horizon_months": 24,
+    "initial_capital": 5600000.0,
+    "max_single_asset_exposure": 0.5,
+    "min_liquidity_ratio": 0.05,
+    "max_permitted_drawdown": 0.32,
+    "restricted_assets": [],
+    "permitted_assets": [
+      "EQ_IDX",
+      "GOV_BOND",
+      "CORP_BOND",
+      "GOLD",
+      "CASH_EQ",
+      "BROAD_ETF"
+    ],
+    "transaction_cost_preference": "EXECUTION_PRIORITY",
+    "tx_cost_bps": 12.0,
+    "rebalancing_threshold": 0.06,
+    "max_transaction_value": 750000.0,
+    "target_weights": {
+      "EQ_IDX": 0.4,
+      "GOV_BOND": 0.07,
+      "CORP_BOND": 0.08,
+      "GOLD": 0.07,
+      "CASH_EQ": 0.06,
+      "BROAD_ETF": 0.32
+    }
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "bull": {
+    "label": "Bull Market",
+    "description": "Sustained economic expansion with positive equity drift and calm volatility.",
+    "equity_drift_shift": 0.06,
+    "bond_drift_shift": 0.005,
+    "vol_multiplier": 0.85,
+    "shock_day": null,
+    "shock_magnitude": 0.0,
+    "liquidity_penalty_bps": 0.0,
+    "regime_tag": "BULL"
+  },
+  "bear": {
+    "label": "Bear Market",
+    "description": "Prolonged contraction with negative equity drift and elevated volatility.",
+    "equity_drift_shift": -0.16,
+    "bond_drift_shift": 0.015,
+    "vol_multiplier": 1.35,
+    "shock_day": null,
+    "shock_magnitude": 0.0,
+    "liquidity_penalty_bps": 0.0,
+    "regime_tag": "BEAR"
+  },
+  "sideways": {
+    "label": "Sideways Market",
+    "description": "Range-bound consolidation with muted directional drift.",
+    "equity_drift_shift": -0.06,
+    "bond_drift_shift": 0.0,
+    "vol_multiplier": 0.95,
+    "shock_day": null,
+    "shock_magnitude": 0.0,
+    "liquidity_penalty_bps": 0.0,
+    "regime_tag": "SIDEWAYS"
+  },
+  "high_volatility": {
+    "label": "High Volatility",
+    "description": "Macro uncertainty driving 2.1x volatility clustering across risky assets.",
+    "equity_drift_shift": -0.02,
+    "bond_drift_shift": 0.0,
+    "vol_multiplier": 2.1,
+    "shock_day": null,
+    "shock_magnitude": 0.0,
+    "liquidity_penalty_bps": 15.0,
+    "regime_tag": "HIGH_VOLATILITY"
+  },
+  "crash": {
+    "label": "Sudden Market Crash",
+    "description": "Abrupt liquidity shock and -22% multi-day equity drawdown around trading day 180.",
+    "equity_drift_shift": -0.1,
+    "bond_drift_shift": 0.02,
+    "vol_multiplier": 1.9,
+    "shock_day": 180,
+    "shock_magnitude": -0.22,
+    "liquidity_penalty_bps": 35.0,
+    "regime_tag": "CRASH"
+  },
+  "recovery": {
+    "label": "Post-Crash Recovery",
+    "description": "Early drawdown followed by V-shaped rebound and normalizing spreads.",
+    "equity_drift_shift": 0.09,
+    "bond_drift_shift": 0.01,
+    "vol_multiplier": 1.15,
+    "shock_day": 60,
+    "shock_magnitude": -0.12,
+    "liquidity_penalty_bps": 0.0,
+    "regime_tag": "RECOVERY"
+  },
+  "liquidity_stress": {
+    "label": "Liquidity Stress",
+    "description": "Credit spread widening, corporate bond stress, and 50 bps slippage friction.",
+    "equity_drift_shift": -0.08,
+    "bond_drift_shift": -0.03,
+    "vol_multiplier": 1.75,
+    "shock_day": null,
+    "shock_magnitude": 0.0,
+    "liquidity_penalty_bps": 50.0,
+    "regime_tag": "LIQUIDITY_STRESS"
+  }
+}

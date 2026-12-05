@@ -1,0 +1,68 @@
+[
+  {
+    "symbol": "EQ_IDX",
+    "name": "Global Equity Index Fund",
+    "category": "Equity Index Funds",
+    "initial_price": 100.0,
+    "annual_drift": 0.09,
+    "annual_volatility": 0.17,
+    "liquidity_score": 0.9,
+    "is_cash_equivalent": false,
+    "description": "Cap-weighted large-cap global equity index fund."
+  },
+  {
+    "symbol": "GOV_BOND",
+    "name": "Sovereign Treasury Bond Fund",
+    "category": "Government Bonds",
+    "initial_price": 100.0,
+    "annual_drift": 0.04,
+    "annual_volatility": 0.055,
+    "liquidity_score": 0.95,
+    "is_cash_equivalent": false,
+    "description": "Intermediate-duration AAA/AA sovereign government bonds."
+  },
+  {
+    "symbol": "CORP_BOND",
+    "name": "Investment-Grade Corporate Bond Fund",
+    "category": "Corporate Bonds",
+    "initial_price": 100.0,
+    "annual_drift": 0.055,
+    "annual_volatility": 0.08,
+    "liquidity_score": 0.85,
+    "is_cash_equivalent": false,
+    "description": "Diversified investment-grade corporate credit portfolio."
+  },
+  {
+    "symbol": "GOLD",
+    "name": "Physical Gold Reserve ETC",
+    "category": "Gold",
+    "initial_price": 100.0,
+    "annual_drift": 0.05,
+    "annual_volatility": 0.14,
+    "liquidity_score": 0.88,
+    "is_cash_equivalent": false,
+    "description": "Allocated bullion-backed defensive store-of-value ETC."
+  },
+  {
+    "symbol": "CASH_EQ",
+    "name": "Treasury Money Market Fund",
+    "category": "Cash Equivalents",
+    "initial_price": 100.0,
+    "annual_drift": 0.032,
+    "annual_volatility": 0.008,
+    "liquidity_score": 1.0,
+    "is_cash_equivalent": true,
+    "description": "Overnight T-bill and prime money-market liquidity reserve."
+  },
+  {
+    "symbol": "BROAD_ETF",
+    "name": "Broad Multi-Asset Market ETF",
+    "category": "Broad-Market ETFs",
+    "initial_price": 100.0,
+    "annual_drift": 0.08,
+    "annual_volatility": 0.15,
+    "liquidity_score": 0.92,
+    "is_cash_equivalent": false,
+    "description": "Total-market multi-sector exchange-traded index fund."
+  }
+]
