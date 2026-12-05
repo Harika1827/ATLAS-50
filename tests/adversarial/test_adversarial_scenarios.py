@@ -4,15 +4,20 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import uuid
 
+from sqlalchemy.exc import SQLAlchemyError
 
+from app.agents.orchestrator import MultiAgentOrchestrator
 from app.audit.audit_manager import AuditManager
 from app.compliance.policy_engine import DeterministicPolicyEngine
-from app.database.models import AuditLog, Client, OptimizationProposal
+from app.database.models import AuditLog, Client, OptimizationProposal, Portfolio, Transaction
 from app.database.session import SessionLocal
+from app.execution.execution_engine import ExecutionEngine
+from app.execution.reconciliation import reconcile_portfolio
 from app.market.scenarios import ASSET_DEFINITIONS, ASSET_SYMBOLS
 from app.market.simulator import MarketSimulator
 from app.portfolio.optimizer import optimize_portfolio
 from app.services.monitoring import check_redis_health
+from app.services.recovery import RecoveryService
 
 
 def _base_policy_kwargs():
@@ -164,5 +169,133 @@ def test_adv_corrupted_audit_record_detected(client, admin_headers):
         db.commit()
         verify_ok = AuditManager().verify_chain(db)
         assert verify_ok["valid"] is True
+    finally:
+        db.close()
+
+
+def test_adv_asset_price_spike_triggers_bounded_rebalance():
+    """+45% equity price spike produces valid bounded rebalance proposal with SELL trades."""
+    liq = {a["symbol"]: a["liquidity_score"] for a in ASSET_DEFINITIONS}
+    sim = MarketSimulator(scenario="bull", seed=7, horizon_days=60).generate()
+    spiked_prices = {s: list(pxs) for s, pxs in sim["prices"].items()}
+    spiked_prices["EQ_IDX"][-1] = spiked_prices["EQ_IDX"][-2] * 1.45
+    cur_px = {s: pxs[-1] for s, pxs in spiked_prices.items()}
+    res = optimize_portfolio(
+        symbols=ASSET_SYMBOLS,
+        price_history=spiked_prices,
+        current_prices=cur_px,
+        current_holdings_qty={"EQ_IDX": 450.0, "GOV_BOND": 200.0, "CASH_EQ": 100.0},
+        cash_balance=5_000.0,
+        constraints_cfg={
+            "max_single_asset_exposure": 0.40,
+            "min_liquidity_ratio": 0.15,
+            "restricted_assets": [],
+            "permitted_assets": ASSET_SYMBOLS,
+            "tx_cost_bps": 10.0,
+            "target_weights": {"EQ_IDX": 0.25, "GOV_BOND": 0.35, "CASH_EQ": 0.20, "CORP_BOND": 0.10, "GOLD": 0.05, "BROAD_ETF": 0.05},
+        },
+        liquidity_scores=liq,
+        objective="target_rebalance",
+    )
+    assert res.success is True
+    assert res.proposed_weights["EQ_IDX"] <= 0.401
+    assert any(t["symbol"] == "EQ_IDX" and t["side"] == "SELL" for t in res.proposed_trades)
+
+
+def test_adv_conflicting_client_restrictions_rejected(client, admin_headers):
+    """Updating client constraints with restricted asset in target_weights is rejected."""
+    r_get = client.get("/api/v1/clients/1", headers=admin_headers)
+    assert r_get.status_code == 200
+    c = r_get.json()
+    bad_constraints = dict(c["constraints"])
+    bad_constraints["restricted_assets"] = ["EQ_IDX"]
+    bad_constraints["permitted_assets"] = ["GOV_BOND", "CORP_BOND", "GOLD", "CASH_EQ", "BROAD_ETF"]
+    bad_constraints["target_weights"] = {"EQ_IDX": 0.30, "GOV_BOND": 0.50, "CASH_EQ": 0.20}
+
+    resp = client.put(
+        "/api/v1/clients/1",
+        json={"constraints": bad_constraints},
+        headers=admin_headers,
+    )
+    assert resp.status_code == 400
+
+
+def test_adv_agent_timeout_halts_and_recovers_safely(client):
+    """Simulated timeout in MarketIntelligenceAgent halts safely with zero trades and safe recovery."""
+    db = SessionLocal()
+    try:
+        before_tx = db.query(Transaction).filter(Transaction.client_id == 8).count()
+        out = MultiAgentOrchestrator().run_for_client(
+            db,
+            client_id=8,
+            objective="risk_constrained",
+            dry_run=False,
+            auto_execute=True,
+            simulate_failure_node="market_intelligence",
+        )
+        assert out["final_status"] == "FAILED"
+        assert out["transaction_ids"] == []
+        after_tx = db.query(Transaction).filter(Transaction.client_id == 8).count()
+        assert after_tx == before_tx
+
+        rec = RecoveryService().scan_and_recover(db)
+        assert rec["recoverable_marked"] >= 1
+    finally:
+        db.close()
+
+
+def test_adv_database_interruption_rolls_back_atomically(client, monkeypatch):
+    """Simulated DB commit failure mid-execution rolls back cash, holdings, and transactions atomically."""
+    db = SessionLocal()
+    try:
+        from app.agents.optimization_agent import PortfolioOptimizationAgent
+        from app.api.portfolios import _load_market_context
+        from app.compliance.authorization import PreTradeAuthorizationGateway
+
+        c = db.query(Client).filter(Client.id == 9).first()
+        init_cash = c.portfolio.cash_balance
+        init_txs = db.query(Transaction).filter(Transaction.client_id == 9).count()
+
+        ph, px, liq, _ = _load_market_context(db)
+        hq = {h.asset.symbol: h.quantity for h in c.portfolio.holdings if h.asset}
+        cfg = {
+            "max_single_asset_exposure": float(c.constraints.max_single_asset_exposure),
+            "min_liquidity_ratio": float(c.constraints.min_liquidity_ratio),
+            "restricted_assets": c.constraints.restricted_assets or [],
+            "permitted_assets": c.constraints.permitted_assets or [],
+            "tx_cost_bps": float(c.constraints.tx_cost_bps),
+        }
+        res, prop, _ = PortfolioOptimizationAgent().propose(
+            db,
+            client_id=c.id,
+            portfolio_cash=c.portfolio.cash_balance,
+            holdings_qty=hq,
+            constraints_cfg=cfg,
+            price_history=ph,
+            current_prices=px,
+            liquidity_scores=liq,
+            objective="min_variance",
+        )
+        assert res.success is True
+        dec, _ = PreTradeAuthorizationGateway().verify_proposal(db, prop, persist=True)
+        db.commit()
+
+        if dec.outcome == "ALLOW":
+            def _boom(*_args, **_kwargs):
+                raise SQLAlchemyError("Simulated DB interruption during audit write")
+
+            engine = ExecutionEngine()
+            monkeypatch.setattr(engine.audit, "append_event", _boom)
+            try:
+                engine.execute_proposal(db, prop.proposal_id)
+            except SQLAlchemyError:
+                db.rollback()
+
+            db.expire_all()
+            p_after = db.query(Portfolio).filter(Portfolio.client_id == 9).first()
+            txs_after = db.query(Transaction).filter(Transaction.client_id == 9).count()
+            assert p_after.cash_balance == init_cash
+            assert txs_after == init_txs
+            assert reconcile_portfolio(db, p_after)["reconciled"] is True
     finally:
         db.close()

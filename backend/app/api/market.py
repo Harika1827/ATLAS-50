@@ -6,7 +6,9 @@ from typing import Any
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
+from app.agents.market_agent import MarketIntelligenceAgent
 from app.audit.audit_manager import AuditManager
+from app.core.config import get_settings
 from app.core.security import CurrentUser, get_current_user, require_roles
 from app.database.models import Asset, MarketPrice, Portfolio
 from app.database.schemas import AssetResponse, SimulationControlRequest, SimulationScenarioRequest
@@ -27,17 +29,15 @@ SIM_STATE: dict[str, Any] = {
 }
 
 
-def _revalue_all_portfolios(db: Session) -> int:
+def _revalue_all_portfolios(db: Session, up_to_day: int | None = None) -> int:
     """Revalue all 50 portfolios against the current simulated market prices."""
     assets = db.query(Asset).all()
     latest_prices: dict[int, Decimal] = {}
     for a in assets:
-        row = (
-            db.query(MarketPrice)
-            .filter(MarketPrice.asset_id == a.id)
-            .order_by(MarketPrice.sim_day.desc())
-            .first()
-        )
+        q = db.query(MarketPrice).filter(MarketPrice.asset_id == a.id)
+        if up_to_day is not None:
+            q = q.filter(MarketPrice.sim_day <= up_to_day)
+        row = q.order_by(MarketPrice.sim_day.desc()).first()
         latest_prices[a.id] = row.close_price if row else a.initial_price
 
     portfolios = db.query(Portfolio).all()
@@ -100,6 +100,7 @@ def get_market_prices(
 
     indicators = {sym: compute_asset_indicators(pxs) for sym, pxs in series.items()}
     corr = compute_correlation_matrix(series) if len(series) > 1 else {}
+    intel = MarketIntelligenceAgent().analyze(series) if series else None
 
     latest_snapshot = []
     for a in assets:
@@ -130,6 +131,13 @@ def get_market_prices(
         "indicators": indicators,
         "correlation_matrix": corr,
         "latest_snapshot": latest_snapshot,
+        "market_alerts": {
+            "risk_signals": intel.risk_signals if intel else [],
+            "volatility_spikes": intel.volatility_spikes if intel else [],
+            "price_anomalies": intel.price_anomalies if intel else [],
+            "ml_predicted_regime": intel.ml_predicted_regime if intel else regime,
+            "ml_confidence": intel.ml_confidence if intel else 0.0,
+        },
     }
 
 
@@ -142,7 +150,7 @@ def start_simulation(
     steps = payload.steps if payload else 1
     SIM_STATE["status"] = "RUNNING"
     SIM_STATE["active_day"] = min(SIM_STATE["horizon_days"] - 1, SIM_STATE["active_day"] + steps)
-    revalued = _revalue_all_portfolios(db)
+    revalued = _revalue_all_portfolios(db, up_to_day=SIM_STATE["active_day"])
     return {"message": f"Simulation running (advanced {steps} step(s))", "simulation_state": SIM_STATE, "portfolios_revalued": revalued}
 
 
@@ -152,6 +160,41 @@ def pause_simulation(
 ):
     SIM_STATE["status"] = "PAUSED"
     return {"message": "Simulation paused", "simulation_state": SIM_STATE}
+
+
+@router.post("/simulation/reset")
+def reset_simulation(
+    user: CurrentUser = Depends(require_roles("admin", "analyst")),
+    db: Session = Depends(get_db),
+):
+    settings = get_settings()
+    data = seed_market_scenario(
+        db,
+        scenario="bull",
+        seed=settings.default_simulation_seed,
+        horizon_days=settings.simulation_horizon_days,
+    )
+    SIM_STATE["scenario"] = "bull"
+    SIM_STATE["seed"] = settings.default_simulation_seed
+    SIM_STATE["horizon_days"] = settings.simulation_horizon_days
+    SIM_STATE["active_day"] = settings.simulation_horizon_days - 1
+    SIM_STATE["status"] = "RUNNING"
+
+    revalued = _revalue_all_portfolios(db, up_to_day=SIM_STATE["active_day"])
+    AuditManager().append_event(
+        db,
+        event_type="MARKET_SIGNAL",
+        actor=f"USER:{user.username}",
+        decision="SIMULATION_RESET",
+        evidence={"scenario": "bull", "seed": settings.default_simulation_seed, "detected_regime": data["detected_regime"]},
+    )
+    db.commit()
+    return {
+        "message": "Market simulation reset to baseline 'bull' scenario (seed 42)",
+        "simulation_state": SIM_STATE,
+        "detected_regime": data["detected_regime"],
+        "portfolios_revalued": revalued,
+    }
 
 
 @router.post("/simulation/scenario")

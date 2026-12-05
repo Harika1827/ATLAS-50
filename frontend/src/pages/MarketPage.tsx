@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Pause, Play, RefreshCw } from 'lucide-react'
+import { AlertTriangle, Pause, Play, RefreshCw, RotateCcw } from 'lucide-react'
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { StatusBadge } from '../components/StatusBadge'
 import { api, formatPct } from '../services/api'
@@ -42,10 +42,11 @@ export function MarketPage() {
     }
   }
 
-  const toggleSim = async (action: 'start' | 'pause') => {
+  const toggleSim = async (action: 'start' | 'pause' | 'reset') => {
     setBusy(true)
     try {
-      const res = await api.post(`/api/v1/market/simulation/${action}`, action === 'start' ? { steps: 1 } : undefined)
+      const payload = action === 'start' ? { steps: 1 } : undefined
+      const res = await api.post(`/api/v1/market/simulation/${action}`, payload)
       setMsg(res.data.message)
       await load()
     } finally {
@@ -136,8 +137,42 @@ export function MarketPage() {
           <Pause className="h-4 w-4" aria-hidden="true" />
           <span>Pause</span>
         </button>
-        {msg && <span className="text-xs text-cyan-300">{msg}</span>}
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => toggleSim('reset')}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-400/40 bg-slate-500/15 px-3 py-2 text-sm text-slate-200 hover:bg-slate-500/25 disabled:opacity-50"
+        >
+          <RotateCcw className="h-4 w-4" aria-hidden="true" />
+          <span>Reset</span>
+        </button>
+        <div aria-live="polite" className="text-xs text-cyan-300">
+          {msg}
+        </div>
       </div>
+
+      {/* Market Alerts & Regime Signals */}
+      {data.market_alerts && (
+        <section className="atlas-card p-4 border-cyan-500/25" aria-label="Market Alerts and Regime Signals">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 text-amber-300" aria-hidden="true" />
+              <span>Market Alerts &amp; ML Regime Intelligence</span>
+            </h2>
+            <span className="text-xs text-cyan-300">
+              ML Regime: <strong>{data.market_alerts.ml_predicted_regime}</strong> (confidence{' '}
+              {(Number(data.market_alerts.ml_confidence || 0) * 100).toFixed(1)}%)
+            </span>
+          </div>
+          <ul className="space-y-1 text-xs text-slate-300">
+            {(data.market_alerts.risk_signals || []).map((sig: string, idx: number) => (
+              <li key={idx} className="rounded bg-[#040916]/70 px-3 py-1.5 border border-cyan-500/10">
+                {sig}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Price Chart */}
       <section className="atlas-card p-5" aria-label="Asset Price Trajectories">

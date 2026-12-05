@@ -71,10 +71,13 @@ def test_market_scenario_switch_and_rebalance_dry_run(client, analyst_headers):
     assert rebal.status_code == 200
     assert rebal.json()["status"] == "DRY_RUN"
 
-    # Switch back to bull for clean baseline
-    scen2 = client.post(
-        "/api/v1/market/simulation/scenario",
-        json={"scenario": "bull", "seed": 42, "horizon_days": 504},
-        headers=analyst_headers,
-    )
-    assert scen2.status_code == 200
+    # Switch back to bull for clean baseline via reset endpoint
+    reset_resp = client.post("/api/v1/market/simulation/reset", headers=analyst_headers)
+    assert reset_resp.status_code == 200
+    assert reset_resp.json()["simulation_state"]["scenario"] == "bull"
+    assert reset_resp.json()["portfolios_revalued"] == 50
+
+    prices_resp = client.get("/api/v1/market/prices", headers=analyst_headers)
+    assert prices_resp.status_code == 200
+    assert "market_alerts" in prices_resp.json()
+    assert len(prices_resp.json()["market_alerts"]["risk_signals"]) >= 1

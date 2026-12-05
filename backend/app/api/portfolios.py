@@ -68,6 +68,12 @@ def list_portfolios(
     for p in portfolios:
         c = p.client
         ret_pct = round(float((p.total_value - p.initial_capital) / p.initial_capital) * 100.0, 2) if p.initial_capital > 0 else 0.0
+        holdings_sum = sum((h.market_value for h in p.holdings if h.quantity > 0), Decimal("0"))
+        is_reconciled = (
+            abs((p.cash_balance + holdings_sum) - p.total_value) <= Decimal("0.05")
+            and p.cash_balance >= Decimal("0")
+            and all(h.quantity >= Decimal("0") for h in p.holdings)
+        )
         items.append(
             PortfolioSummaryResponse(
                 id=p.id,
@@ -82,7 +88,7 @@ def list_portfolios(
                 return_pct=ret_pct,
                 last_rebalanced_day=p.last_rebalanced_day,
                 version=p.version,
-                reconciled=True,
+                reconciled=is_reconciled,
                 updated_at=p.updated_at,
             )
         )

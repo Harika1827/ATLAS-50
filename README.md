@@ -113,7 +113,7 @@ docker compose up --build
 ## 10. Testing & Benchmarks
 
 ```bash
-make test       # Runs 44 unit, integration, invariant, adversarial & concurrency tests
+make test       # Runs 48 unit, integration, invariant, adversarial & concurrency tests
 make lint       # Runs ruff check + TypeScript/Vite production build
 make benchmark  # Runs headless Locust load test against live backend
 ```

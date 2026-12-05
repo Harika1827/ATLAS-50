@@ -35,9 +35,10 @@
 
 ### Market APIs
 - `GET /api/v1/market/assets` — List 6 supported asset classes and metadata.
-- `GET /api/v1/market/prices` — Query price series by `scenario`, `asset_symbol`, `start_day`, `end_day` + calculated indicators (returns, volatility, drawdown, moving averages, correlation matrix, regime).
-- `POST /api/v1/market/simulation/start` (`admin`, `analyst`) — Advance or run simulation steps (`days`, `seed`).
+- `GET /api/v1/market/prices` — Query price series by `scenario`, `asset_symbol`, `start_day`, `end_day` + calculated indicators (returns, volatility, drawdown, moving averages, correlation matrix, regime, and `market_alerts` from `MarketIntelligenceAgent`).
+- `POST /api/v1/market/simulation/start` (`admin`, `analyst`) — Advance or run simulation steps (`steps`).
 - `POST /api/v1/market/simulation/pause` (`admin`, `analyst`) — Pause active market simulation state.
+- `POST /api/v1/market/simulation/reset` (`admin`, `analyst`) — Reset simulation to baseline `bull` scenario (seed 42) and revalue all 50 portfolios.
 - `POST /api/v1/market/simulation/scenario` (`admin`, `analyst`) — Switch/reset scenario (`bull`, `bear`, `sideways`, `high_volatility`, `crash`, `recovery`, `liquidity_stress`) with optional `seed`.
 
 ### Agent APIs

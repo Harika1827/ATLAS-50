@@ -17,7 +17,7 @@ Every major requirement is backed by executable code and automated verification 
 
 ## 2. Verification Summary
 
-- **Backend Test Suite (`pytest tests -v`)**: **44 passed, 0 failed, 0 skipped** across unit, integration, 15 system invariants (+ Hypothesis property test), 16 adversarial scenarios, and multi-threaded concurrency tests.
+- **Backend Test Suite (`pytest tests -v`)**: **48 passed, 0 failed, 0 skipped** across unit, integration, 15 system invariants (+ Hypothesis property test), all 16 adversarial scenarios, and multi-threaded concurrency tests.
 - **Backend Lint (`ruff check backend tests`)**: **0 errors**.
 - **Frontend Production Build (`npm run build`)**: `tsc -b && vite build` passed with **0 TypeScript or bundler errors**.
 - **Locust Load Test (`12 users, 15s`)**: **241 requests, 0 failures (0.00% error rate), 17.19 req/s, p50 = 93 ms, p95 = 2,600 ms, p99 = 3,100 ms** (see `docs/benchmark_report.md`).
@@ -29,4 +29,4 @@ Every major requirement is backed by executable code and automated verification 
 
 | Tool | Role & Scope | Human / Automated Verification |
 |---|---|---|
-| **Google Antigravity** | Principal architecture drafting (`docs/*.md`), FastAPI backend implementation, SQLAlchemy 18-table schema, CVXPY optimizer, risk engine, deterministic 12-check compliance gateway, LangGraph 6-agent orchestrator, React + TypeScript 11-page frontend, and test suites (`pytest`, `hypothesis`, `locust`). | Every generated module was executed and verified locally via `pytest` (44 tests), `ruff`, `tsc -b && vite build`, and live `uvicorn` + `locust` runs; 3 real bugs uncovered during testing (`SessionLocal` rebinding, `ExecutionEngine` flush ordering before reconciliation, and `XGBoost` macOS `libomp` fallback) were diagnosed and fixed with regression verification. |
+| **Google Antigravity** | Principal architecture drafting (`docs/*.md`), FastAPI backend implementation, SQLAlchemy 18-table schema, CVXPY optimizer, risk engine, deterministic 12-check compliance gateway, LangGraph 6-agent orchestrator, React + TypeScript 11-page frontend, and test suites (`pytest`, `hypothesis`, `locust`). | Every generated module was executed and verified locally via `pytest` (48 tests), `ruff`, `tsc -b && vite build`, and live `uvicorn` + `locust` runs; 3 real bugs uncovered during testing (`SessionLocal` rebinding, `ExecutionEngine` flush ordering before reconciliation, and `XGBoost` macOS `libomp` fallback) were diagnosed and fixed with regression verification. |

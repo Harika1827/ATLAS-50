@@ -4,6 +4,7 @@ from decimal import Decimal, ROUND_DOWN
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
+from app.audit.audit_manager import AuditManager
 from app.compliance.constraints import validate_weights_against_constraints
 from app.core.security import CurrentUser, get_current_user, require_roles
 from app.database.models import Asset, Client, ClientConstraint, Holding, MarketPrice, Portfolio
@@ -82,7 +83,7 @@ def list_clients(
 @router.post("", response_model=ClientResponse, status_code=status.HTTP_201_CREATED)
 def create_client(
     payload: ClientCreateRequest,
-    _user: CurrentUser = Depends(require_roles("admin")),
+    user: CurrentUser = Depends(require_roles("admin")),
     db: Session = Depends(get_db),
 ):
     if db.query(Client).filter(Client.client_code == payload.client_code).first():
@@ -158,6 +159,14 @@ def create_client(
         portfolio.cash_balance = (initial_cap - spent).quantize(Decimal("0.000001"))
         portfolio.total_value = (portfolio.cash_balance + spent).quantize(Decimal("0.000001"))
 
+    AuditManager().append_event(
+        db,
+        event_type="CLIENT_PROFILE_CREATED",
+        actor=f"USER:{user.username}",
+        decision="CREATED",
+        client_id=client.id,
+        evidence={"client_code": client.client_code, "risk_category": client.risk_category},
+    )
     db.commit()
     db.refresh(client)
     return _client_to_response(client)
@@ -179,12 +188,27 @@ def get_client(
 def update_client(
     client_id: int,
     payload: ClientUpdateRequest,
-    _user: CurrentUser = Depends(require_roles("admin")),
+    user: CurrentUser = Depends(require_roles("admin")),
     db: Session = Depends(get_db),
 ):
     client = db.query(Client).filter(Client.id == client_id).first()
     if not client:
         raise HTTPException(status_code=404, detail="Client not found")
+
+    if payload.constraints is not None and client.constraints is not None:
+        c_dict = payload.constraints.model_dump()
+        if c_dict.get("target_weights"):
+            liq_scores = {a.symbol: float(a.liquidity_score) for a in db.query(Asset).all()}
+            violations = validate_weights_against_constraints(
+                c_dict["target_weights"], c_dict, liq_scores, cash_weight=0.0
+            )
+            if violations:
+                raise HTTPException(
+                    status_code=400,
+                    detail={"message": "Updated target weights violate client constraints", "violations": violations},
+                )
+        for k, v in c_dict.items():
+            setattr(client.constraints, k, v)
 
     if payload.name is not None:
         client.name = payload.name
@@ -195,11 +219,14 @@ def update_client(
     if payload.investment_horizon_months is not None:
         client.investment_horizon_months = payload.investment_horizon_months
 
-    if payload.constraints is not None and client.constraints is not None:
-        c_dict = payload.constraints.model_dump()
-        for k, v in c_dict.items():
-            setattr(client.constraints, k, v)
-
+    AuditManager().append_event(
+        db,
+        event_type="CLIENT_PROFILE_UPDATED",
+        actor=f"USER:{user.username}",
+        decision="UPDATED",
+        client_id=client.id,
+        evidence={"client_code": client.client_code, "risk_category": client.risk_category},
+    )
     db.commit()
     db.refresh(client)
     return _client_to_response(client)

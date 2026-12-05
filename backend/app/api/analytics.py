@@ -54,6 +54,17 @@ def analytics_overview(
 
     recent_events = db.query(AgentEvent).order_by(AgentEvent.id.desc()).limit(10).all()
 
+    healthy_agents = 0
+    for ag in AGENT_CATALOG:
+        last_ev = (
+            db.query(AgentEvent)
+            .filter(AgentEvent.agent_name == ag["name"])
+            .order_by(AgentEvent.id.desc())
+            .first()
+        )
+        if not last_ev or last_ev.status != "FAILED":
+            healthy_agents += 1
+
     return {
         "total_portfolios": total_portfolios,
         "total_aum": round(total_value, 2),
@@ -67,7 +78,7 @@ def analytics_overview(
         "rejected_transactions": rejected_proposals,
         "agent_health_summary": {
             "total_agents": len(AGENT_CATALOG),
-            "healthy_agents": len(AGENT_CATALOG),
+            "healthy_agents": healthy_agents,
         },
         "recent_activity": [
             {
